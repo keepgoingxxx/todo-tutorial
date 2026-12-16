@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowLeftIcon } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "사용법 안내 | Todo",
+  title: "사용법 안내 | 해야할일",
 }
 
 const STEPS = [
