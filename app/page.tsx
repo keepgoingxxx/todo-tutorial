@@ -2,9 +2,13 @@ import { TodoApp } from "@/components/todo-app"
 
 export default function Page() {
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-md flex-col gap-6 p-6 pt-16">
-      <h1 className="text-3xl font-bold tracking-tight">내 할 일</h1>
-      <TodoApp />
-    </main>
+    <div className="min-h-svh bg-[radial-gradient(ellipse_at_top,var(--accent),transparent_60%)]">
+      <main className="mx-auto flex w-full max-w-lg flex-col gap-8 px-5 pt-20 pb-16">
+        <h1 className="bg-gradient-to-br from-primary to-violet-400 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent">
+          Todo
+        </h1>
+        <TodoApp />
+      </main>
+    </div>
   )
 }

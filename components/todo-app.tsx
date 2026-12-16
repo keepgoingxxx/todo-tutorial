@@ -57,8 +57,8 @@ export function TodoApp() {
   )
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-xs text-muted-foreground">
+    <div className="flex flex-col gap-5">
+      <p className="-mt-5 text-sm text-muted-foreground">
         {canSave
           ? "할 일은 이 브라우저에 저장됩니다"
           : "이 브라우저에서는 할 일이 저장되지 않습니다"}
@@ -70,24 +70,25 @@ export function TodoApp() {
         placeholder="할 일을 입력하고 Enter"
         aria-label="새 할 일"
         autoFocus
+        className="h-12 rounded-2xl bg-card px-4 text-base shadow-sm"
       />
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
-        <TabsList aria-label="필터">
+        <TabsList aria-label="필터" className="rounded-full">
           {FILTERS.map(({ value, label }) => (
-            <TabsTrigger key={value} value={value}>
+            <TabsTrigger key={value} value={value} className="rounded-full px-4">
               {label}
             </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed py-12 text-center text-sm text-muted-foreground">
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -157,7 +158,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-11 items-center gap-3 rounded-2xl border bg-card px-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
@@ -189,7 +190,7 @@ function TodoItem({
         size="icon-sm"
         onClick={onDelete}
         aria-label={`${todo.text} 삭제`}
-        className="text-muted-foreground hover:text-destructive"
+        className="text-muted-foreground opacity-100 transition-opacity hover:text-destructive md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
       >
         <Trash2Icon />
       </Button>
