@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, useSyncExternalStore } from "react"
-import { Trash2Icon } from "lucide-react"
+import { ClipboardListIcon, PartyPopperIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -28,6 +28,16 @@ export function TodoApp() {
   const [filter, setFilter] = useState<Filter>("all")
 
   const completedCount = todos.filter((todo) => todo.completed).length
+
+  const activeCount = todos.length - completedCount
+  const progress = todos.length
+    ? Math.round((completedCount / todos.length) * 100)
+    : 0
+  const counts: Record<Filter, number> = {
+    all: todos.length,
+    active: activeCount,
+    completed: completedCount,
+  }
 
   const visibleTodos = todos.filter((todo) =>
     filter === "all"
@@ -72,21 +82,62 @@ export function TodoApp() {
         autoFocus
         className="h-12 rounded-2xl bg-card px-4 text-base shadow-sm"
       />
+      {todos.length > 0 && (
+        <div className="flex flex-col gap-2 rounded-2xl border bg-card p-4 shadow-sm">
+          <div className="flex items-baseline justify-between text-sm">
+            <span className="font-medium">
+              {activeCount === 0
+                ? "모두 끝냈어요!"
+                : `남은 할 일 ${activeCount}개`}
+            </span>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {completedCount}/{todos.length} 완료
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label="완료율"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 overflow-hidden rounded-full bg-muted"
+          >
+            <div
+              className="h-full rounded-full bg-primary transition-all duration-300"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      )}
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
         <TabsList aria-label="필터" className="rounded-full">
           {FILTERS.map(({ value, label }) => (
-            <TabsTrigger key={value} value={value} className="rounded-full px-4">
+            <TabsTrigger
+              key={value}
+              value={value}
+              className="rounded-full px-4"
+            >
               {label}
+              <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
+                {counts[value]}
+              </span>
             </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="rounded-2xl border border-dashed py-12 text-center text-sm text-muted-foreground">
-          {todos.length === 0
-            ? "할 일이 없습니다"
-            : "해당하는 할 일이 없습니다"}
-        </p>
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed py-12 text-center text-sm text-muted-foreground">
+          {todos.length === 0 ? (
+            <ClipboardListIcon className="size-8 opacity-60" />
+          ) : (
+            <PartyPopperIcon className="size-8 opacity-60" />
+          )}
+          <p>
+            {todos.length === 0
+              ? "할 일이 없습니다. 위에 첫 할 일을 적어 보세요"
+              : "해당하는 할 일이 없습니다"}
+          </p>
+        </div>
       ) : (
         <ul className="flex flex-col gap-2">
           {visibleTodos.map((todo) => (
@@ -158,7 +209,12 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-2xl border bg-card px-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md">
+    <li
+      className={cn(
+        "group flex min-h-11 items-center gap-3 rounded-2xl border bg-card px-3 shadow-sm transition-all hover:-translate-y-px hover:shadow-md",
+        todo.completed && "bg-muted/50 shadow-none"
+      )}
+    >
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
